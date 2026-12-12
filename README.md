@@ -1,2 +1,144 @@
+<div align="center">
+
 # bxnde-interface
-UI resource for FiveM
+
+**The bxnde UI — notifications, progress bar, menus, dialogs, radial menu, skill check and key hints in one clean look.**
+
+![version](https://img.shields.io/badge/version-0.1.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+
+</div>
+
+> [!NOTE]
+> This repository is the public documentation of the resource. The resource itself is distributed through the Cfx.re asset escrow; its source code is not public.
+
+The bxnde UI for FiveM: notifications, progress bar, text UI, 3D interaction points, context menu, alert, input dialog, radial menu, skill check, key hints and placement preview, all in the bxnde look. No config file: everything is set in game and stored in the database. bxnde scripts use it through bxnde-bridge (`Bridge.Notify`, `Bridge.ShowContext`, ...): when it runs, the bridge picks it automatically. Other resources can call its exports directly.
+
+## Features
+
+- **Notifications**: success / error / warning / info, optional title, time line, 6 positions; GTA colour codes are removed
+- **Progress bar**: bar or circle, label, icon, time left, `X` to cancel when allowed, animation and prop, controls disabled while it runs
+- **Text UI**: a pill with a pulsing key, left / right / bottom
+- **Interaction points**: a ring over every point in range and a `[E] label` card over the nearest one
+- **Context menu**: submenus, icons, images, descriptions, metadata, progress, badges, disabled / read-only rows, mouse and keyboard
+- **Alert**: confirmation dialog with info / success / warning / danger tone
+- **Input dialog**: text, number, textarea, select, checkbox, slider, colour (bxnde colour picker) and date rows
+- **Radial menu**: a wheel with submenus; also the global radial menu (`F1` by default, players can rebind it)
+- **Skill check**: rounds of a moving needle over a target zone, one or more keys
+- **Key hints**: the keys of a placing or aiming mode at the bottom of the screen
+- **Placement preview**: a floating card with a ring on the ground and a facing arrow, instead of GTA markers
+- Players can walk while a menu is open; interaction points stay quiet while a mode runs
+- Settings panel (`/interfaceconfig`): positions, progress style, radial key, appearance, with a live preview and a test button for every element
+- Uses the player's own bxnde theme and the bridge's sound settings
+- 15 languages
+
+## Requirements
+
+- [oxmysql](https://github.com/overextended/oxmysql)
+- bxnde-bridge >= 0.13.0
+
+## Installation
+
+1. Put the `bxnde-interface` folder in your resources.
+2. `server.cfg`:
+   ```
+   ensure oxmysql
+   ensure bxnde-bridge
+   ensure bxnde-interface
+   ```
+3. In game: `/interfaceconfig`.
+
+No SQL import is needed, the `bxnde_interface_*` tables are created automatically.
+
+## Commands
+
+| Command | Description |
+|---|---|
+| `/interfaceconfig` | Settings panel (name configurable) |
+| `bxnde-interface:resetperms` | Server console: resets the panel permission |
+
+## Permissions
+
+By default anyone with the `command` ACE can open the panel; this can be changed on the panel. The `bxnde-interface.admin` ACE always has access.
+
+## Customisation
+
+`client/custom.lua` and `server/custom.lua` are not escrowed. Returning `false` from a `Can*` hook cancels the action.
+
+## Server exports
+
+```lua
+exports['bxnde-interface']:GetSettings()          -- current settings
+exports['bxnde-interface']:OpenSettings(source)   -- opens the panel (permission checked)
+```
+
+## Client exports
+
+bxnde scripts call these through bxnde-bridge (same names on `Bridge`). Every element of a resource
+disappears when that resource stops. The optional last `holder` argument of `AddPoint`, `ShowKeyHints`,
+`HideKeyHints`, `ShowPlacementPreview` and `HidePlacementPreview` names the resource the call is made for
+(bxnde-bridge passes the script that called it).
+
+```lua
+local ui = exports['bxnde-interface']
+
+ui:IsOpen()                                   -- the settings window is open
+ui:Close()                                    -- closes it
+
+-- HUD elements
+ui:Notify('Saved', 'success', 5000, 'Garage') -- type: success | error | warning | info
+ui:Notify({ title = 'Garage', description = 'Saved', type = 'success' })
+local done = ui:Progress({ label = 'Repairing', duration = 5000, canCancel = true, style = 'circle',
+    disableMovement = true, anim = { dict = 'mini@repair', clip = 'fixing_a_ped' }, prop = { model = 'prop_tool_spanner01' } })
+ui:IsProgressActive()
+ui:ShowTextUI('Open the garage', 'E', { icon = 'car', tone = 'accent' })
+ui:HideTextUI()
+local id = ui:AddPoint({ coords = vec3(x, y, z), label = 'Garage', icon = 'car', key = 'E', distance = 2.0,
+    displayDistance = 8.0, onSelect = function() end, canInteract = function() return true end })
+ui:RemovePoint(id)
+
+-- Menus and dialogs
+ui:ShowContext({ title = 'Garage', options = { { title = 'Take out', icon = 'key', onSelect = function(args) end, args = 1 } } })
+ui:HideContext()
+ui:IsContextOpen()
+local answer = ui:Alert({ header = 'Sell?', content = 'This cannot be undone.', type = 'danger' })  -- 'confirm' | 'cancel'
+local values = ui:Input('Invoice', { { type = 'number', label = 'Amount', required = true }, { type = 'color', label = 'Colour' } })
+ui:ShowRadial({ title = 'Vehicle', items = { { label = 'Engine', icon = 'power', onSelect = function() end } } })
+ui:HideRadial()
+ui:IsRadialOpen()
+ui:AddRadialItem({ id = 'my_item', label = 'Phone', icon = 'smartphone', event = 'my:phone' })  -- global radial menu
+ui:RemoveRadialItem('my_item')
+local ok = ui:SkillCheck({ 'easy', 'medium', 'hard' }, { 'e' })
+ui:IsSkillCheckActive()
+ui:CancelSkillCheck()
+ui:CloseMenus()                               -- closes every menu and dialog
+
+-- Mode helpers (safe to call every frame: only changes reach the screen)
+ui:ShowKeyHints({ title = 'Placing', status = 'Free spot', tone = 'ok',
+    keys = { { keys = { 'E' }, label = 'Place' }, { keys = { 'LEFT', 'RIGHT' }, label = 'Rotate', ['or'] = true } } })
+ui:HideKeyHints()
+ui:ShowPlacementPreview({ coords = vec3(x, y, z + 1.0), ground = vec3(x, y, z), heading = 90.0,
+    label = 'Duty', icon = 'clipboard-check', tone = 'ok', radius = 0.5 })   -- tone 'warn' = red
+ui:HidePlacementPreview()
+```
+
+Icons: lucide names (`car-front`), FontAwesome classes (`fas fa-car`) or image URLs.
+
+## Events
+
+Server (`AddEventHandler`):
+
+```lua
+AddEventHandler('bxnde-interface:server:settingsSaved', function(settings) end)
+```
+
+Client (`AddEventHandler`):
+
+```lua
+AddEventHandler('bxnde-interface:client:menuOpened', function(view) end)
+AddEventHandler('bxnde-interface:client:menuClosed', function(view) end)
+AddEventHandler('bxnde-interface:client:refresh', function() end)   -- settings synced
+```
+
+---
+
+<div align="center"><sub><b>bxnde</b> · FiveM scripts · no config files, everything in game</sub></div>
