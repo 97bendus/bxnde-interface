@@ -4,7 +4,7 @@
 
 **The bxnde UI — notifications, progress bar, menus, dialogs, radial menu, skill check and key hints in one clean look.**
 
-![version](https://img.shields.io/badge/version-0.2.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.3.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -26,8 +26,18 @@ The bxnde UI for FiveM: notifications, progress bar, text UI, 3D interaction poi
 - **Skill check**: rounds of a moving needle over a target zone, one or more keys
 - **Key hints**: the keys of a placing or aiming mode at the bottom of the screen
 - **Placement preview**: a floating card with a ring on the ground and a facing arrow, instead of GTA markers
+- **HUD**: status, speedometer, compass, minimap frame, info panel and weapon panel, every element movable and scalable
+  - 28 status styles, 14 speedometers, 7 compasses, 10 minimap frames, 6 info panels, 5 weapon panels, 12 one-click presets
+  - Status: health, armor, hunger, thirst, stress, stamina, oxygen (under water), voice range / talking / radio; low values blink
+  - Vehicle: speed, RPM, gear, fuel, engine health, lights / high beam, indicators, doors, lock, handbrake, seatbelt, cruise control; altitude, heading and landing gear in aircraft
+  - Seatbelt (key, beep, cannot leave while buckled, thrown through the windscreen in a hard crash) and cruise control
+  - Info: server logo, ID, job and grade, cash and bank with a +/- change animation, player count, real or game time, radio channel
+  - Square or round minimap, map only in vehicles, cinematic mode (black bars), opacity, animations, own colours for every stat
+  - In-game editor (`/hud`, `F7`): drag the elements, live previews of every style, design codes to share a look; saved per player
+  - Hides itself while another HUD resource runs (qs-interface, 17mov_Hud, jg-hud, codem, ps-hud, ...)
+  - Status from esx_status, qb-core / qbx needs and stress, qs-interface stress, pma-voice, SaltyChat, or `SetHudStatus`
 - Players can walk while a menu is open; interaction points stay quiet while a mode runs
-- Settings panel (`/interfaceconfig`): positions, progress style, radial key, appearance, with a live preview and a test button for every element
+- Settings panel (`/interface_config`): positions, progress style, radial key, appearance, with a live preview and a test button for every element
 - Uses the player's own bxnde theme and the bridge's sound settings
 - 15 languages
 
@@ -45,7 +55,7 @@ The bxnde UI for FiveM: notifications, progress bar, text UI, 3D interaction poi
    ensure bxnde-bridge
    ensure bxnde-interface
    ```
-3. In game: `/interfaceconfig`.
+3. In game: `/interface_config`.
 
 No SQL import is needed, the `bxnde_interface_*` tables are created automatically.
 
@@ -53,7 +63,9 @@ No SQL import is needed, the `bxnde_interface_*` tables are created automaticall
 
 | Command | Description |
 |---|---|
-| `/interfaceconfig` | Settings panel (name configurable) |
+| `/interface_config` | Settings panel (name configurable) |
+| `/hud` (`F7`) | HUD editor (name and key configurable) |
+| `B` / `Y` | Seatbelt / cruise control (players can rebind them) |
 | `bxnde-interface:resetperms` | Server console: resets the panel permission |
 
 ## Permissions
@@ -119,6 +131,13 @@ ui:HideKeyHints()
 ui:ShowPlacementPreview({ coords = vec3(x, y, z + 1.0), ground = vec3(x, y, z), heading = 90.0,
     label = 'Duty', icon = 'clipboard-check', tone = 'ok', radius = 0.5 })   -- tone 'warn' = red
 ui:HidePlacementPreview()
+
+-- HUD
+ui:SetHudVisible(false)              -- hides the bxnde HUD until the same resource shows it again (or stops)
+ui:SetHudStatus('stress', 35)        -- 0-100, when your script owns a status
+ui:HasSeatbelt()                     -- true when buckled
+ui:IsHudActive()                     -- false when turned off or another HUD runs
+ui:OpenHudEditor()
 ```
 
 Icons: lucide names (`car-front`), FontAwesome classes (`fas fa-car`) or image URLs.
@@ -137,6 +156,8 @@ Client (`AddEventHandler`):
 AddEventHandler('bxnde-interface:client:menuOpened', function(view) end)
 AddEventHandler('bxnde-interface:client:menuClosed', function(view) end)
 AddEventHandler('bxnde-interface:client:refresh', function() end)   -- settings synced
+AddEventHandler('bxnde-interface:client:seatbelt', function(buckled) end)
+AddEventHandler('bxnde-interface:client:ejected', function() end)   -- thrown out in a crash
 ```
 
 ---
