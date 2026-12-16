@@ -4,7 +4,7 @@
 
 **The bxnde UI — notifications, progress bar, menus, dialogs, radial menu, skill check and key hints in one clean look.**
 
-![version](https://img.shields.io/badge/version-0.5.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.5.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -22,7 +22,7 @@ The bxnde UI for FiveM: notifications, progress bar, text UI, 3D interaction poi
 - **Context menu**: submenus, icons, images, descriptions, metadata, progress, badges, disabled / read-only rows, mouse and keyboard
 - **Alert**: confirmation dialog with info / success / warning / danger tone
 - **Input dialog**: text, number, textarea, select, checkbox, slider, colour (bxnde colour picker) and date rows
-- **Radial menu**: a wheel with submenus; also the global radial menu (`F1` by default, players can rebind it)
+- **Radial menu**: a wheel with submenus; also the global radial menu (`F4` or `/radialmenu` by default, players can rebind the key)
   - Ready-made items in categories (character, clothing, interface, properties, garages, vehicle doors / windows / seats, organisation, entertainment, jobs, admin), edited in the settings panel with a live preview
   - Every item: name, icon, action (command, client / server event, export or a built-in action), keep open, needed resource, jobs, vehicle only, staff only
   - Built-in actions: doors, windows, seats, engine, flip vehicle, seatbelt, taking clothes off and on, player settings, HUD editor
@@ -76,7 +76,7 @@ No SQL import is needed, the `bxnde_interface_*` tables are created automaticall
 |---|---|
 | `/interface_config` | Settings panel (name configurable) |
 | `/hud` (`F7`) | HUD editor (name and key configurable, can be turned off) |
-| `F1` | Global radial menu (players can rebind it) |
+| `F4`, `/radialmenu` | Global radial menu (key and command name configurable, players can rebind the key) |
 | `B` / `Y` | Seatbelt / cruise control (players can rebind them) |
 | `T` | Open the chat (players can rebind it) |
 | `/settings [hud\|chat\|elements\|keys]` | Player settings panel (name and optional key configurable) |
