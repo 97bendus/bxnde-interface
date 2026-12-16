@@ -4,7 +4,7 @@
 
 **The bxnde UI — notifications, progress bar, menus, dialogs, radial menu, skill check and key hints in one clean look.**
 
-![version](https://img.shields.io/badge/version-0.3.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.4.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -36,6 +36,13 @@ The bxnde UI for FiveM: notifications, progress bar, text UI, 3D interaction poi
   - In-game editor (`/hud`, `F7`): drag the elements, live previews of every style, design codes to share a look; saved per player
   - Hides itself while another HUD resource runs (qs-interface, 17mov_Hud, jg-hud, codem, ps-hud, ...)
   - Status from esx_status, qb-core / qbx needs and stress, qs-interface stress, pma-voice, SaltyChat, or `SetHudStatus`
+- **Chat**: a built-in chat that works with every script using the standard chat events
+  - 8 looks (Pro, Classic, Bubbles, Minimal, Cyber, Compact, Glass, Terminal), colour codes, HTML templates of other scripts
+  - Command suggestions with parameters, message history (arrow keys), chat modes, mentions with a soft sound, a "new messages" button
+  - Roleplay commands `/me`, `/do`, `/ooc`, `/looc` with their own range and colour (names taken by another resource are skipped)
+  - Character or FiveM names, server ID next to the name, proximity range, join / leave messages, word filter, spam guard, console log
+  - Turns itself off while another chat resource runs (chat, qs-chat, ...)
+- **Player settings** (`/settings`): every player picks their own HUD look, chat look, place and size, and the place of notifications, key prompts and the progress bar, with live previews; saved on the player's PC
 - Players can walk while a menu is open; interaction points stay quiet while a mode runs
 - Settings panel (`/interface_config`): positions, progress style, radial key, appearance, with a live preview and a test button for every element
 - Uses the player's own bxnde theme and the bridge's sound settings
@@ -66,6 +73,9 @@ No SQL import is needed, the `bxnde_interface_*` tables are created automaticall
 | `/interface_config` | Settings panel (name configurable) |
 | `/hud` (`F7`) | HUD editor (name and key configurable) |
 | `B` / `Y` | Seatbelt / cruise control (players can rebind them) |
+| `T` | Open the chat (players can rebind it) |
+| `/settings [hud\|chat\|elements\|keys]` | Player settings panel (name and optional key configurable) |
+| `/me`, `/do`, `/ooc`, `/looc` | Roleplay chat commands (names, range and colour configurable) |
 | `bxnde-interface:resetperms` | Server console: resets the panel permission |
 
 ## Permissions
@@ -81,7 +91,12 @@ By default anyone with the `command` ACE can open the panel; this can be changed
 ```lua
 exports['bxnde-interface']:GetSettings()          -- current settings
 exports['bxnde-interface']:OpenSettings(source)   -- opens the panel (permission checked)
+exports['bxnde-interface']:AddChatMessage(target, msg)  -- target: player id or -1; msg: text or { args = { 'Name', 'text' }, color = { r, g, b } }
+exports['bxnde-interface']:ClearChat(target)       -- clears the chat of a player or everyone (-1)
+exports['bxnde-interface']:IsChatActive()          -- the built-in chat runs
 ```
+
+The chat also accepts the standard events (`chat:addMessage`, `chatMessage`, `chat:addSuggestion(s)`, `chat:removeSuggestion`, `chat:addTemplate`, `chat:clear`, `chat:addMode`, `chat:removeMode`). Extra optional fields of a message: `tag` (small label before the text), `tagColor` (`#rrggbb`).
 
 ## Client exports
 
@@ -138,6 +153,12 @@ ui:SetHudStatus('stress', 35)        -- 0-100, when your script owns a status
 ui:HasSeatbelt()                     -- true when buckled
 ui:IsHudActive()                     -- false when turned off or another HUD runs
 ui:OpenHudEditor()
+
+-- Chat and player settings
+ui:AddChatMessage('Hello')           -- or { args = { 'Name', 'text' }, color = { r, g, b }, tag = 'INFO' }
+ui:IsChatActive()                    -- false when turned off or another chat runs
+ui:IsChatOpen()                      -- true while the player types
+ui:OpenPlayerSettings('chat')        -- page: hud, chat, elements, keys (optional)
 ```
 
 Icons: lucide names (`car-front`), FontAwesome classes (`fas fa-car`) or image URLs.
