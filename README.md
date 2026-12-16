@@ -4,7 +4,7 @@
 
 **The bxnde UI — notifications, progress bar, menus, dialogs, radial menu, skill check and key hints in one clean look.**
 
-![version](https://img.shields.io/badge/version-0.4.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.5.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -23,6 +23,10 @@ The bxnde UI for FiveM: notifications, progress bar, text UI, 3D interaction poi
 - **Alert**: confirmation dialog with info / success / warning / danger tone
 - **Input dialog**: text, number, textarea, select, checkbox, slider, colour (bxnde colour picker) and date rows
 - **Radial menu**: a wheel with submenus; also the global radial menu (`F1` by default, players can rebind it)
+  - Ready-made items in categories (character, clothing, interface, properties, garages, vehicle doors / windows / seats, organisation, entertainment, jobs, admin), edited in the settings panel with a live preview
+  - Every item: name, icon, action (command, client / server event, export or a built-in action), keep open, needed resource, jobs, vehicle only, staff only
+  - Built-in actions: doors, windows, seats, engine, flip vehicle, seatbelt, taking clothes off and on, player settings, HUD editor
+  - Items of resources that do not run are hidden, so the list works on every server; scripts add their own items with `AddRadialItem`
 - **Skill check**: rounds of a moving needle over a target zone, one or more keys
 - **Key hints**: the keys of a placing or aiming mode at the bottom of the screen
 - **Placement preview**: a floating card with a ring on the ground and a facing arrow, instead of GTA markers
@@ -33,7 +37,7 @@ The bxnde UI for FiveM: notifications, progress bar, text UI, 3D interaction poi
   - Seatbelt (key, beep, cannot leave while buckled, thrown through the windscreen in a hard crash) and cruise control
   - Info: server logo, ID, job and grade, cash and bank with a +/- change animation, player count, real or game time, radio channel
   - Square or round minimap, map only in vehicles, cinematic mode (black bars), opacity, animations, own colours for every stat
-  - In-game editor (`/hud`, `F7`): drag the elements, live previews of every style, design codes to share a look; saved per player
+  - In-game editor (`/hud`, `F7`): drag the elements, live previews of every style, design codes to share a look; saved per player; can be turned off for players
   - Hides itself while another HUD resource runs (qs-interface, 17mov_Hud, jg-hud, codem, ps-hud, ...)
   - Status from esx_status, qb-core / qbx needs and stress, qs-interface stress, pma-voice, SaltyChat, or `SetHudStatus`
 - **Chat**: a built-in chat that works with every script using the standard chat events
@@ -71,7 +75,8 @@ No SQL import is needed, the `bxnde_interface_*` tables are created automaticall
 | Command | Description |
 |---|---|
 | `/interface_config` | Settings panel (name configurable) |
-| `/hud` (`F7`) | HUD editor (name and key configurable) |
+| `/hud` (`F7`) | HUD editor (name and key configurable, can be turned off) |
+| `F1` | Global radial menu (players can rebind it) |
 | `B` / `Y` | Seatbelt / cruise control (players can rebind them) |
 | `T` | Open the chat (players can rebind it) |
 | `/settings [hud\|chat\|elements\|keys]` | Player settings panel (name and optional key configurable) |
