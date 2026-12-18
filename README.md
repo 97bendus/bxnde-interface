@@ -4,7 +4,7 @@
 
 **The bxnde UI — notifications, progress bar, menus, dialogs, radial menu, skill check and key hints in one clean look.**
 
-![version](https://img.shields.io/badge/version-0.6.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.6.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -54,14 +54,14 @@ The bxnde UI for FiveM: notifications, progress bar, text UI, 3D interaction poi
 
 ## Requirements
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge 0.19.0 or newer
+- bxnde-bridge 0.21.0 or newer
 - A framework: QBCore, Qbox, ESX or qs-core
 
 ## Installation
 
 1. **Download** `bxnde-interface` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
 2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-interface`. Keep the folder name `bxnde-interface`: exports and events use it.
-3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+3. **Install bxnde-bridge** 0.21.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
 4. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
    ```cfg
    ensure oxmysql
