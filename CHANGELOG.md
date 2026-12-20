@@ -6,6 +6,10 @@
 - Pages can no longer stay empty when you switch between them very fast.
 - Small windows without a logo do not show the same icon twice in the header.
 
+### Files
+- `CHANGELOG.md`, `fxmanifest.lua`
+- `web/*`
+
 ## [0.6.1] - 2026-12-18
 
 ### Changed
@@ -15,31 +19,80 @@
 - The radial menu could be opened while dead or downed; dying now closes it.
 - The Integrations page of the settings shows the alert, context, dispatch, input, skill check and weather modules translated in every language.
 
+### Files
+- `CHANGELOG.md`
+- `client/modules/menus.lua`
+- `fxmanifest.lua`
+- `locales/*.json`
+- `README.md`
+
 ## [0.6.0] - 2026-12-18
 
 ### Added
 - Server side security with its own settings page (Security): session token on every request, rate limit and spam protection, payload checks, unknown trigger detection, permission checks on every admin request. Violations are logged, fire `bxnde-interface:server:violation` and the `OnSecurityViolation` hook, and kick after a number of them.
 - Permissions per action: every action (`config`, `staff`) has its own rule with ACE permissions, framework groups and jobs (`police` or `police:2`). The old single rule is copied to every action on the first start.
 
+### Files
+- `CHANGELOG.md`
+- `README.md`
+- `client/modules/nui.lua`
+- `client/modules/state.lua`
+- `fxmanifest.lua`
+- `locales/*.json`
+- `server/custom.lua`
+- `server/main.lua`
+- `server/modules/admin.lua`
+- `server/modules/settings.lua`
+- `server/permissions.lua`
+- `server/security.lua`
+- `shared/defaults.lua`
+- `shared/utils.lua`
+- `web/*`
+
 ## [0.5.5] - 2026-12-18
 
 ### Fixed
 - The look (layout and accent colour) is now the same in every bxnde script. Saving it in the settings of any bxnde script changes it everywhere, so all windows open with the look you picked.
+
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `client/modules/nui.lua`
+- `server/modules/admin.lua`
+- `server/modules/settings.lua`
+- `web/*`
 
 ## [0.5.4] - 2026-12-16
 
 ### Added
 - Update check: a few seconds after start the server console shows if a newer version is out, with the changes you are missing and the download link. Only the resource name and the running version are sent. `set bxnde_versioncheck 0` turns it off.
 
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `README.md`
+- `server/modules/version.lua` (new)
+- `web/*`
+
 ## [0.5.3] - 2026-12-16
 
 ### Changed
 - Hungarian texts: the last English names are translated.
 
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `locales/*`
+
 ## [0.5.2] - 2026-12-16
 
 ### Changed
 - The radial items of bxnde-animations (animation menu, stop animation) call its exports, so they keep working when its commands are renamed.
+
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `shared/radial.lua`
 
 ## [0.5.1] - 2026-12-16
 
@@ -54,6 +107,19 @@
 
 ### Fixed
 - Closing a window with `Esc` no longer makes it flash back for a moment. The window now keeps its look while it fades out.
+
+### Files
+- `CHANGELOG.md`
+- `README.md`
+- `client/modules/hud.lua`
+- `client/modules/menus.lua`
+- `client/modules/player.lua`
+- `fxmanifest.lua`
+- `locales/*.json`
+- `server/modules/settings.lua`
+- `shared/defaults.lua`
+- `shared/radial.lua`
+- `web/*`
 
 ## [0.5.0] - 2026-12-16
 
@@ -74,6 +140,23 @@
 ### Fixed
 - Closing the settings panel with `Esc` could open the pause menu and leave the panel frozen on screen without a cursor. The pause key is now ignored for a moment after a window closes, and a window that did not finish closing is removed.
 
+### Files
+- `CHANGELOG.md`
+- `README.md`
+- `client/modules/hud.lua`
+- `client/modules/menus.lua`
+- `client/modules/player.lua`
+- `client/modules/radial.lua`
+- `client/modules/widgets.lua`
+- `fxmanifest.lua`
+- `locales/*.json`
+- `server/modules/admin.lua`
+- `server/modules/settings.lua`
+- `shared/defaults.lua`
+- `shared/radial.lua`
+- `types/interface.lua`
+- `web/*`
+
 ## [0.4.0] - 2026-12-16
 
 ### Added
@@ -92,6 +175,23 @@
 - New chat messages slide in softly, the chat fades in and out smoothly, and the list glides to new messages.
 - Sliders in the player panel have a filled accent track, and colours use the bxnde colour picker.
 
+### Files
+- `CHANGELOG.md`
+- `README.md`
+- `client/modules/api.lua`
+- `client/modules/chat.lua` (new)
+- `client/modules/hud.lua`
+- `client/modules/player.lua` (new)
+- `fxmanifest.lua`
+- `locales/*.json`
+- `server/modules/admin.lua`
+- `server/modules/api.lua`
+- `server/modules/chat.lua` (new)
+- `server/modules/settings.lua`
+- `shared/defaults.lua`
+- `types/interface.lua`
+- `web/*`
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
@@ -106,22 +206,66 @@
 - The settings panel command is now `/interface_config` (was `/interfaceconfig`).
 - New client exports: `SetHudVisible`, `SetHudStatus`, `HasSeatbelt`, `IsHudActive`, `OpenHudEditor`. New events: `bxnde-interface:client:seatbelt`, `bxnde-interface:client:ejected`.
 
+### Files
+- `CHANGELOG.md`
+- `README.md`
+- `fxmanifest.lua`
+- `client/modules/api.lua`
+- `client/modules/hud.lua` (new)
+- `server/modules/admin.lua`
+- `server/modules/hud.lua` (new)
+- `server/modules/settings.lua`
+- `shared/defaults.lua`
+- `types/interface.lua`
+- `locales/*.json`
+- `web/*`
+
 ## [0.2.2] - 2026-12-14
 
 ### Fixed
 - Opening another page in a panel now always starts at the top of the page, so you do not have to scroll back up.
 - Long side menus fade out at the bottom when more items are below. The fade goes away when everything fits.
 
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `web/*`
+
 ## [0.2.1] - 2026-12-14
 
 ### Fixed
 - The settings panel tutorial no longer opens when it is turned off in bxnde-bridge.
+
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `web/*`
 
 ## [0.2.0] - 2026-12-14
 
 ### Added
 - Step-by-step tutorial in the settings panel: pages, changing a setting, saving and appearance. Task steps only move on when you really did them. Restart it any time with the cap button in the toolbar.
 - The tutorial follows the bxnde-bridge setting (every open, only until finished once, or never). Needs bxnde-bridge 0.15.0 for the setting; without it the tutorial shows on every open.
+
+### Files
+- `CHANGELOG.md`
+- `fxmanifest.lua`
+- `locales/ar.json`
+- `locales/cs.json`
+- `locales/de.json`
+- `locales/en.json`
+- `locales/es.json`
+- `locales/fr.json`
+- `locales/hu.json`
+- `locales/it.json`
+- `locales/nl.json`
+- `locales/pl.json`
+- `locales/pt.json`
+- `locales/ro.json`
+- `locales/ru.json`
+- `locales/sv.json`
+- `locales/tr.json`
+- `web/*`
 
 ## [0.1.0] - 2026-12-12
 
@@ -130,3 +274,14 @@
 - Settings panel (`/interfaceconfig`) with positions, progress style, radial key and appearance. Every element has a live preview and a test button.
 - Exports for every element, so any resource can use them directly.
 - 15 languages.
+
+### Files
+- `CHANGELOG.md` (new)
+- `README.md` (new)
+- `client/*` (new)
+- `fxmanifest.lua` (new)
+- `locales/*` (new)
+- `server/*` (new)
+- `shared/*` (new)
+- `types/*` (new)
+- `web/*`
