@@ -4,7 +4,7 @@
 
 **The bxnde UI — notifications, progress bar, menus, dialogs, radial menu, skill check and key hints in one clean look.**
 
-![version](https://img.shields.io/badge/version-0.6.2-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-0.7.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -164,6 +164,9 @@ ui:HideTextUI()
 local id = ui:AddPoint({ coords = vec3(x, y, z), label = 'Garage', icon = 'car', key = 'E', distance = 2.0,
     displayDistance = 8.0, onSelect = function() end, canInteract = function() return true end })
 ui:RemovePoint(id)
+-- optional: sub = 'second line', color = '#22c55e', style = 'text' (default, 3D text when not in reach) | 'dot'
+local text = ui:AddText({ coords = vec3(x, y, z), label = 'Workshop', sub = 'Open 0-24', icon = 'wrench', displayDistance = 15.0 })
+ui:RemoveText(text)                          -- passive 3D text: use it instead of GTA markers
 
 -- Menus and dialogs
 ui:ShowContext({ title = 'Garage', options = { { title = 'Take out', icon = 'key', onSelect = function(args) end, args = 1 } } })
