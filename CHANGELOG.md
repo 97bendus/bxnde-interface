@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.0] - 2026-12-21
+
+### Added
+- 3D texts without a key: new exports `AddText(data)` and `RemoveText(id)`. Scripts use them instead of GTA markers.
+- Points have an optional second line (`sub`), their own colour (`color`) and a small `dot` style.
+
+### Changed
+- 3D points are much lighter: the list of nearby points is made twice a second, every frame only the positions of the visible points are sent, and the loop sleeps when nothing is shown.
+- Softer press animation of the key prompt.
+- Smoother click animation: it always plays to the end, also when the window or the page changes, and pressed buttons come back softly.
+
+### Files
+- `CHANGELOG.md`, `README.md`, `fxmanifest.lua`
+- `client/modules/api.lua`
+- `client/modules/widgets.lua`
+- `web/*`
+
 ## [0.6.2] - 2026-12-20
 
 ### Fixed
